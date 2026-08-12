@@ -15,8 +15,8 @@ The learner sees one virtual studio teacher: `/ask-matt`. It reads the real proj
 
 ## Student project flow
 
-1. Run `/setup-matt-pocock-skills` once. Choose student mode; it creates `.studio/PROJECT.md`.
-2. Run `/ask-matt` whenever the learner is unsure what exists or what to do next.
+1. Run `/setup-matt-pocock-skills` once. Choose student mode; it creates `.studio/PROJECT.md` and continues into a short first studio visit. The learner chooses one direction and leaves with one small next action; setup does not need to generate the project itself.
+2. Run `/ask-matt` later whenever the learner is unsure what exists or what to do next. It also completes the first studio visit if setup was interrupted.
 3. Use `/grill-with-docs` while the idea still contains unresolved choices.
 4. Use `/implement` to make a keepable first version or a planned change.
 5. Use `/playtest-and-improve` to test one observable question and improve one thing.
@@ -37,8 +37,6 @@ Three skills complete the student creation loop:
 - [`playtest-and-improve`](./skills/creative/playtest-and-improve/SKILL.md) — one test question, observed evidence, one improvement, re-test;
 - [`prepare-showcase`](./skills/creative/prepare-showcase/SKILL.md) — final verification, portable packaging, and a truthful presentation card.
 
-The `in-progress` and `misc` directories are retained from upstream for reference but are outside the default student flow.
-
 ## Install
 
 Import this repository's skills into Work Buddy as one set. Install all 28 promoted and creative skills so cross-skill routing remains intact. Run `/setup-matt-pocock-skills` inside each new student project.
@@ -55,8 +53,8 @@ npx skills@latest add FlapPearLabs/student-creative-skills
 npm test
 ```
 
-The validator checks skill inventory, frontmatter names, UI metadata, student-mode coverage, Ask Matt routing, project-state fields, and preservation of the `implement`, TDD, review, and `grill-with-docs` contracts.
+The deterministic contract tests check skill inventory, frontmatter names, UI metadata, student-mode coverage, Ask Matt routing, project-state fields, first-visit guidance, and preservation of the `implement`, TDD, review, and `grill-with-docs` contracts. They do not execute a language model; host-level Work Buddy behaviour still needs separate evaluation.
 
 ## Attribution
 
-This repository is an adaptation of [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License. The original engineering concepts and source history are retained; the student studio mode, routing changes, playtest loop, and showcase loop are adaptations for project-based youth learning.
+This repository is an adaptation of source files from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License. This repository's Git history begins with the adaptation import; consult upstream for the original source history. The student studio mode, routing changes, playtest loop, and showcase loop are adaptations for project-based youth learning.

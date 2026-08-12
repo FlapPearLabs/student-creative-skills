@@ -7,7 +7,6 @@ This repository adapts Matt Pocock's promoted skill set for project-based learni
 - `skills/engineering/` — promoted engineering skills adapted for student mode;
 - `skills/productivity/` — promoted general workflow skills adapted for student mode;
 - `skills/creative/` — promoted student-mode, playtest, and showcase skills;
-- `skills/misc/`, `skills/in-progress/`, `skills/deprecated/` — retained upstream material outside the default student flow.
 
 Every promoted skill must:
 
@@ -17,7 +16,7 @@ Every promoted skill must:
 4. enter `/student-creative-mode` when `.studio/PROJECT.md` exists;
 5. preserve its upstream engineering contract unless an adaptation explicitly changes only learner interaction.
 
-Run `npm test` after changing any promoted skill. The validator enforces inventory, routing, state shape, metadata, and the core `implement`, TDD, review, and `grill-with-docs` contracts.
+Run `npm test` after changing any promoted skill. The deterministic tests enforce inventory, routing, state shape, metadata, first-visit guidance, and the core `implement`, TDD, review, and `grill-with-docs` contracts. They do not replace host-level model evaluation.
 
 ## Student interaction boundary
 
@@ -27,4 +26,4 @@ Keep `ask-matt` evidence-based: inspect the artifact before claiming progress, r
 
 ## Attribution
 
-Retain the MIT License and upstream history. Do not imply that Matt Pocock authored the student-specific adaptations.
+Retain the MIT License and attribution to the upstream source. Do not imply that this import contains upstream Git history or that Matt Pocock authored the student-specific adaptations.

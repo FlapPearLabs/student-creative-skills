@@ -13,6 +13,18 @@ Read `.studio/PROJECT.md` before acting. If it is missing, create it from [PROJE
 
 Treat the learner's observed comprehension as more reliable than age. Adjust language after each response.
 
+## First studio visit
+
+Run this visit when `.studio/PROJECT.md` is missing the `首次引导` field or says `首次引导：待完成`, including immediately after setup. Treat a missing field as an older project that still needs a migration-safe check: preserve its recorded choices and verified progress. This is the single source of truth for first-visit behaviour; calling skills should point here rather than restating it.
+
+1. **Show the real starting point.** Inspect the project, then tell the learner what is already known and what is still unknown. Treat an existing file as evidence only after opening or checking it; never present setup as project progress.
+2. **Explain the partnership.** Say plainly that the learner chooses what people will see, hear, do, or understand; the agent handles routine technical work and explains it when useful. A trusted adult joins only for authority or safety boundaries, not ordinary uncertainty or “不知道”.
+3. **Find one direction.** If the learner already has a clear goal, restate it and ask the first missing creative choice. If the goal, observable outcomes, and success check are already clear, record them and route to `/implement` without reopening settled choices. If the goal is fuzzy or absent, offer two or three concrete starting directions based on their interests and the files that exist. Recommend the easiest finishable direction and name its visible trade-off. If the learner still cannot picture the options, show a tiny example or description; do not generate the finished artifact as part of orientation.
+4. **Ask one question and record the answer.** Use the question shape below, then update `我在做什么`, `关键决定`, and any known opening or success-check facts in `.studio/PROJECT.md`. Keep unknowns explicit.
+5. **Hand off one visible next step.** Set `首次引导：已完成`, with the learner's recorded choice as evidence. Record one 15–30 minute next action and recommend `/grill-with-docs` while visible choices remain unsettled, or `/implement` when the goal, observable outcomes, and success check are clear.
+
+The visit is complete when the learner has one recorded direction or creative choice, truthful known/unknown state, one next action, and one recommended skill. Completion does not require generating the artifact.
+
 ## Separate decisions
 
 Classify each unresolved choice:
@@ -59,10 +71,6 @@ Ask for a trusted adult or teacher only when:
 
 - a safety-or-authority decision is reached;
 - private information, payment, credentials, or public publishing is required;
-- hardware, account access, or platform permission blocks progress;
-- the project remains unrecoverable after one bounded diagnosis attempt;
-- the learner repeats the same misunderstanding after two different explanations and one concrete example;
-- the learner explicitly asks for a human.
+- hardware, account access, or platform permission blocks progress.
 
-Record the exact blocker and the smallest question the adult must answer. Continue any independent safe work.
-
+Ordinary uncertainty, a technical failure, repeated misunderstanding, or the learner asking for more help stays in the student guidance loop: change the explanation, show an example, narrow the next action, or record the technical blocker without requiring an adult. Record the exact authority blocker and the smallest question the adult must answer. Continue any independent safe work.

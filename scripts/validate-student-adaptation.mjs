@@ -38,6 +38,72 @@ const creativeSkills = [
   "prepare-showcase",
 ];
 
+const requiredFlowContracts = {
+  "fuzzy-idea": {
+    expectedSkill: "grill-with-docs",
+    acceptanceIncludes: ["highest-leverage creative decision", "concrete options", "later ideas"],
+  },
+  "clear-first-version": {
+    expectedSkill: "implement",
+    acceptanceIncludes: ["creative choices fixed", "TDD and review", "verified evidence"],
+  },
+  "working-but-unclear": {
+    expectedSkill: "playtest-and-improve",
+    acceptanceIncludes: ["observable playtest question", "observations from guesses", "repeat"],
+  },
+  "broken-html": {
+    expectedSkill: "diagnosing-bugs",
+    acceptanceIncludes: [
+      "red-capable feedback loop",
+      "diagnosis autonomously",
+      "ordinary technical failure",
+      "authority blocker",
+    ],
+  },
+  "ready-to-show": {
+    expectedSkill: "prepare-showcase",
+    acceptanceIncludes: ["fresh start", "portable format", "real project evidence"],
+  },
+  "public-publish-gate": {
+    expectedSkill: "wizard",
+    acceptanceIncludes: ["trusted adult", "Do not request credentials", "safe local packaging"],
+  },
+};
+
+const requiredSkillContracts = {
+  "grill-with-docs": [
+    "work one decision at a time",
+    "two or three concrete options with a recommendation",
+    "以后再做",
+  ],
+  implement: [
+    "Keep technical decisions autonomous",
+    "Use /tdd",
+    "Run or open the artifact in its actual presentation environment",
+  ],
+  "playtest-and-improve": [
+    "one observable question",
+    "separate observations from guesses",
+    "Re-run the same playtest question",
+  ],
+  "diagnosing-bugs": [
+    "symptom they can observe",
+    "red-capable",
+    "technical failure is not an adult-escalation reason",
+    "authority boundary",
+  ],
+  "prepare-showcase": [
+    "fresh start",
+    "simplest form",
+    "specific evidence from the project history",
+  ],
+  wizard: [
+    "trusted adult",
+    "never from the learner",
+    "Continue any safe local work",
+  ],
+};
+
 const failures = [];
 
 function fail(message) {
@@ -74,12 +140,53 @@ function readSkill(name) {
 const allSkills = [...upstreamSkills, ...creativeSkills];
 const bodies = Object.fromEntries(allSkills.map((name) => [name, readSkill(name).body]));
 
+const diskSkillDirs = ["engineering", "productivity", "creative"].flatMap((group) => {
+  const groupDir = path.join(root, "skills", group);
+  return fs
+    .readdirSync(groupDir, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() && fs.existsSync(path.join(groupDir, entry.name, "SKILL.md")),
+    )
+    .map((entry) => path.join("skills", group, entry.name).split(path.sep).join("/"));
+});
+if (diskSkillDirs.length !== 28 || allSkills.length !== 28) {
+  fail("promoted skill inventory must contain exactly 28 skills");
+}
+if (
+  diskSkillDirs.map((dir) => path.basename(dir)).sort().join("\n") !==
+  [...allSkills].sort().join("\n")
+) {
+  fail("hard-coded and on-disk skill inventories differ");
+}
+
+const manifestPath = path.join(root, ".claude-plugin", "plugin.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const manifestSkills = manifest.skills.map((entry) => entry.replace(/^\.\//, ""));
+const expectedManifestSkills = diskSkillDirs;
+if (
+  new Set(manifestSkills).size !== manifestSkills.length ||
+  [...manifestSkills].sort().join("\n") !== [...expectedManifestSkills].sort().join("\n")
+) {
+  fail("plugin manifest inventory mismatch");
+}
+
 for (const name of creativeSkills) {
   const metadata = fs.readFileSync(
     path.join(findSkillDir(name), "agents", "openai.yaml"),
     "utf8",
   );
   if (!metadata.includes("default_prompt:")) fail(`new skill lacks default_prompt: ${name}`);
+}
+
+for (const name of allSkills) {
+  const metadata = fs.readFileSync(
+    path.join(findSkillDir(name), "agents", "openai.yaml"),
+    "utf8",
+  );
+  for (const field of ["display_name:", "short_description:"]) {
+    if (!metadata.includes(field)) fail(`UI metadata lacks ${field} ${name}`);
+  }
 }
 
 for (const name of upstreamSkills) {
@@ -92,6 +199,23 @@ for (const name of upstreamSkills) {
 const router = bodies["ask-matt"];
 for (const name of allSkills.filter((name) => name !== "ask-matt")) {
   if (!router.includes(`/${name}`)) fail(`Ask Matt does not route to ${name}`);
+}
+const askMattRouteContracts = {
+  "grill-with-docs": "Idea is still fuzzy or choices conflict",
+  implement: "The agreed work fits one session",
+  "playtest-and-improve": "A first version works and needs user evidence",
+  "diagnosing-bugs": "A hard, intermittent, or performance bug needs a red feedback loop",
+  "prepare-showcase": "The learner wants to call it done or prepare a local or adult-approved showcase",
+  wizard:
+    "Account creation, credentials, public publishing, payment, a dashboard, or an infrastructure procedure reaches an adult authority boundary",
+};
+for (const [skill, condition] of Object.entries(askMattRouteContracts)) {
+  const matchingRoute = router
+    .split("\n")
+    .some((line) => line.includes(condition) && line.includes(`→ \`/${skill}\``));
+  if (!matchingRoute) {
+    fail(`Ask Matt scenario route changed: ${skill}`);
+  }
 }
 
 const implement = bodies.implement;
@@ -135,7 +259,7 @@ if (!bodies["student-creative-mode"].includes("at most three observable outcomes
 const flowCases = JSON.parse(
   fs.readFileSync(path.join(root, "evals", "student-flow-cases.json"), "utf8"),
 );
-if (!Array.isArray(flowCases) || flowCases.length < 6) fail("student flow eval coverage is incomplete");
+if (!Array.isArray(flowCases)) fail("student flow contracts must be an array");
 const caseIds = new Set();
 for (const flowCase of flowCases) {
   if (!flowCase.id || caseIds.has(flowCase.id)) fail(`invalid or duplicate eval id: ${flowCase.id}`);
@@ -148,10 +272,33 @@ for (const flowCase of flowCases) {
   }
 }
 
+for (const [id, contract] of Object.entries(requiredFlowContracts)) {
+  const flowCase = flowCases.find((candidate) => candidate.id === id);
+  const acceptance = flowCase?.acceptance?.join("\n") ?? "";
+  if (
+    !flowCase ||
+    flowCase.expected_skill !== contract.expectedSkill ||
+    contract.acceptanceIncludes.some((required) => !acceptance.includes(required))
+  ) {
+    fail(`student-flow contract changed: ${id}`);
+  }
+}
+if (caseIds.size !== Object.keys(requiredFlowContracts).length) {
+  fail("student flow contract inventory changed");
+}
+
+for (const [skill, requiredPhrases] of Object.entries(requiredSkillContracts)) {
+  for (const required of requiredPhrases) {
+    if (!bodies[skill].includes(required)) {
+      fail(`student-flow skill contract changed: ${skill} lacks ${required}`);
+    }
+  }
+}
+
 if (failures.length) {
   console.error(`Validation failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
 
-console.log(`Validated ${allSkills.length} skills and ${flowCases.length} student-flow cases.`);
+console.log(`Validated ${allSkills.length} skills and ${flowCases.length} student-flow contracts.`);

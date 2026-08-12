@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When `.studio/PROJECT.md` exists, invoke `/student-creative-mode`. Ask the learner only for the symptom they can observe and any action only they can perform. Build the feedback loop, hypotheses, instrumentation, and fix autonomously. Report each phase as `看到了什么 → 说明什么 → 下一步试什么`; preserve every technical gate below.
+When `.studio/PROJECT.md` exists, invoke `/student-creative-mode`. Ask the learner only for the symptom they can observe and any action only they can perform. Build the feedback loop, hypotheses, instrumentation, and fix autonomously. A technical failure is not an adult-escalation reason; request a trusted adult only when the remaining blocker is account access, private data, payment, public publishing, hardware permission, or another authority boundary. Report each phase as `看到了什么 → 说明什么 → 下一步试什么`; preserve every technical gate below.
 
 When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
