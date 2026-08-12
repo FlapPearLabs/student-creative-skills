@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask Matt"
+  short_description: "Explain project progress and choose the next skill"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare Showcase"
+  short_description: "Verify and package a project for sharing"
+  default_prompt: "Use $prepare-showcase to verify this project and package it with a truthful showcase card."

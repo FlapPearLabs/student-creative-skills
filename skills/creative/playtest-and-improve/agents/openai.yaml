@@ -1,0 +1,4 @@
+interface:
+  display_name: "Playtest and Improve"
+  short_description: "Test a first version and improve one thing"
+  default_prompt: "Use $playtest-and-improve to test one observable question in this project and improve one thing from evidence."

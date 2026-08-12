@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Matt Pocock Skills"
+  short_description: "Configure the skill flow and student studio"
+policy:
+  allow_implicit_invocation: false

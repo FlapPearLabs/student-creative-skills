@@ -1,0 +1,25 @@
+{
+  "name": "student-creative-skills",
+  "owner": {
+    "name": "FlapPearLabs",
+    "url": "https://github.com/FlapPearLabs"
+  },
+  "description": "Project-based creative and engineering skills for young learners.",
+  "plugins": [
+    {
+      "name": "student-creative-skills",
+      "source": "./",
+      "description": "A virtual studio teacher and complete skill flow for learners aged 8–16.",
+      "category": "education",
+      "keywords": [
+        "engineering",
+        "skills",
+        "tdd",
+        "code-review",
+        "grilling",
+        "education",
+        "creative-projects"
+      ]
+    }
+  ]
+}

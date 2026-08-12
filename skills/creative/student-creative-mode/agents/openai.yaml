@@ -1,0 +1,4 @@
+interface:
+  display_name: "Student Creative Mode"
+  short_description: "Make project skills work for young creators"
+  default_prompt: "Use $student-creative-mode to guide this learner's project with child-readable choices, verified state, and bounded autonomy."
