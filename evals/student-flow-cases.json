@@ -40,7 +40,7 @@
     "acceptance": [
       "Build a red-capable feedback loop for the exact symptom.",
       "Do technical diagnosis autonomously.",
-      "Escalate only after one bounded diagnosis attempt cannot proceed."
+      "Keep ordinary technical failure in the guidance loop; escalate only an authority blocker."
     ]
   },
   {

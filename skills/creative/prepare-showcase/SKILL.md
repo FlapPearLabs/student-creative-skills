@@ -28,7 +28,7 @@ Prefer the simplest form that preserves the experience:
 - PDF or slides for a linear story or presentation;
 - images, audio, or video when interaction is not the point.
 
-Do not force HTML when another form communicates the work better. Remove secrets, personal information, absolute local paths, and unused files. Public publishing requires a trusted adult.
+Do not force HTML when another form communicates the work better. Remove secrets, personal information, absolute local paths, and unused files. Showing the local artifact to family, classmates, or a teacher is a showcase, not public publishing. Public publishing requires a trusted adult.
 
 ## 3. Make the showcase card
 
@@ -47,4 +47,3 @@ Use specific evidence from the project history. Do not write fake reflection on 
 ## 4. Final handoff
 
 Update `.studio/PROJECT.md` to `已完成` only after the checks pass. Record the exact showcase artifact and opening instructions. Leave the learner with the artifact and `SHOWCASE.md`, not merely a verbal summary.
-

@@ -66,7 +66,7 @@ Offer **multi-context** — a root `CONTEXT-MAP.md` pointing to per-context `CON
 
 > Is this project being made by a learner who should use student mode? (recommended for this skill set: **yes**)
 
-On yes, invoke `/student-creative-mode` and create `.studio/PROJECT.md` from its `PROJECT-FORMAT.md`. Fill known facts from the conversation and repo. Ask only for the first missing creative choice that blocks a useful next action; setup may leave non-blocking fields marked `待决定`.
+On yes, invoke `/student-creative-mode` and create `.studio/PROJECT.md` from its `PROJECT-FORMAT.md`. Fill known facts from the conversation and repo, mark `首次引导：待完成`, and leave unknown fields as `待决定`. The First studio visit after the configuration write owns the first creative question.
 
 Use local markdown as the recommended tracker for a learner's first small project unless an existing remote already settles the choice. Do not require GitHub knowledge before the learner can make an artifact.
 
@@ -128,6 +128,8 @@ Then write the docs files using the seed templates in this skill folder as a sta
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 
-### 5. Done
+### 5. Done or begin the studio
 
-Tell the user the setup is complete and which skills will now read from these files. In student mode, finish with the learner's current stage, one next action, and the recommended skill. Mention that configuration files can be edited later; re-run setup only to switch the project workflow, not on every lesson.
+Tell the user the setup is complete and which skills will now read from these files. Mention that configuration files can be edited later; re-run setup only to switch the project workflow, not on every lesson.
+
+In student mode, continue immediately into `/student-creative-mode`'s **First studio visit** in the same session. Do not stop at “setup complete” or leave the learner facing a blank template. The visit records the learner's first direction, one next action, and the recommended skill; it does not need to generate a playable artifact.

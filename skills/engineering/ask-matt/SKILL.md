@@ -10,7 +10,7 @@ Orient first, route second. Never recommend a skill from memory alone: read its 
 
 ## 1. Establish the real state
 
-Inspect the working directory, recent changes, runnable artifacts, tests, specs, tickets, `CONTEXT.md`, ADRs, and any active failure. If `.studio/PROJECT.md` exists, invoke `/student-creative-mode` and read it, but verify its completion claims against the artifact.
+Inspect the working directory, recent changes, runnable artifacts, tests, specs, tickets, `CONTEXT.md`, ADRs, and any active failure. If `.studio/PROJECT.md` exists, invoke `/student-creative-mode` and read it, but verify its completion claims against the artifact. If `首次引导` is missing or `待完成`, run student mode's migration-safe **First studio visit** before the normal report and routing below.
 
 If student mode is intended but `.studio/PROJECT.md` is missing, route first to `/setup-matt-pocock-skills`, which creates it. Do not make the learner inventory the repo for you.
 
@@ -40,7 +40,7 @@ Outside student mode, give the same evidence-based orientation more compactly, t
 3. **The agreed work fits one session** → `/implement` in the current context.
 4. **The agreed work spans sessions** → `/to-spec`, then `/to-tickets`, then a fresh `/implement` for each unblocked ticket.
 5. **A first version works and needs user evidence** → `/playtest-and-improve`.
-6. **The learner wants to call it done or share it** → `/prepare-showcase`.
+6. **The learner wants to call it done or prepare a local or adult-approved showcase** → `/prepare-showcase`.
 
 `/implement` drives `/tdd` at useful seams and ends with `/code-review`. Use `/tdd` directly for one concrete behaviour and `/code-review` directly for a branch or diff.
 
@@ -50,7 +50,7 @@ Outside student mode, give the same evidence-based orientation more compactly, t
 - A hard, intermittent, or performance bug needs a red feedback loop → `/diagnosing-bugs`.
 - Work is too large and foggy to hold in one session → `/wayfinder`; when decisions settle, return to `/to-spec`.
 - A merge or rebase is already conflicted → `/resolving-merge-conflicts`.
-- A manual account, credential, dashboard, or infrastructure procedure blocks an adult → `/wizard`. In student mode this is also a human-escalation gate.
+- Account creation, credentials, public publishing, payment, a dashboard, or an infrastructure procedure reaches an adult authority boundary → `/wizard`. In student mode this is the human-escalation gate.
 - Reading from primary sources is needed → `/research`; bring the cited result back into `/grill-with-docs` or `/to-spec`.
 - Knowledge exists only in another person → `/to-questionnaire`.
 
