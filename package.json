@@ -15,7 +15,7 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.30.0"
+    "@changesets/cli": "^2.31.1"
   },
   "packageManager": "npm@10.9.4"
 }
